@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}Categories - Pantitra-Flower{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    <div class="rounded-[2rem] border border-white/80 bg-white/90 p-6 shadow-xl">
+        <h2 class="text-3xl font-extrabold text-slate-900">Categories</h2>
+        <p class="mt-2 text-slate-600">จัดการหมวดหมู่แยกหน้าอย่างชัดเจน พร้อมปุ่มกลับหน้าหลักเสมอ.</p>
+    </div>
+
+    <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        {% for category in categories %}
+        <div class="rounded-3xl border border-white/80 bg-white/95 p-6 shadow-lg">
+            <div class="flex items-center justify-between gap-4">
+                <h3 class="text-xl font-semibold text-slate-900">{{ category.name }}</h3>
+                <div class="flex gap-2">
+                    <a href="{{ url_for('edit_category', id=category.id) }}" class="rounded-full bg-amber-500 px-3 py-2 text-sm text-white hover:bg-amber-600 transition">Edit</a>
+                    <a href="{{ url_for('delete_category', id=category.id) }}" class="rounded-full bg-rose-500 px-3 py-2 text-sm text-white hover:bg-rose-600 transition" onclick="return confirm('Delete this category?')">Delete</a>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="rounded-3xl bg-white/90 p-8 text-center shadow-lg">
+            <p class="text-slate-700">ยังไม่มีหมวดหมู่</p>
+            <a href="{{ url_for('add_category') }}" class="mt-4 inline-flex rounded-full bg-emerald-600 px-5 py-3 text-white hover:bg-emerald-700 transition">Add Category</a>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="mt-4">
+        <a href="{{ url_for('index') }}" class="inline-flex rounded-full bg-sky-600 px-5 py-3 text-white hover:bg-sky-700 transition">Back to Home</a>
+    </div>
+</div>
+{% endblock %}
